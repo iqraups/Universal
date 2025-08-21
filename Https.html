@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School Name - Education Student Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Roboto', Arial, sans-serif; margin: 0; background: #f4f8fb; color: #222; }
+    header { background: #2c3e50; color: #fff; padding: 20px 0; text-align: center; position: sticky; top: 0; z-index: 1000; }
+    .logo { height: 60px; vertical-align: middle; }
+    nav { margin-top: 10px; }
+    nav a { color: #fff; text-decoration: none; margin: 0 15px; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    section { max-width: 900px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(44,62,80,0.07); }
+    h2 { color: #2c3e50; margin-top: 0; }
+    .principal { display: flex; align-items: center; gap: 30px; }
+    .principal img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #2c3e50; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    .gallery img { width: 100%; border-radius: 8px; height: 120px; object-fit: cover; box-shadow: 0 2px 6px rgba(44,62,80,0.09);}
+    form { display: grid; gap: 18px; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #bfc9d2; border-radius: 5px; font-size: 1em; }
+    label { font-weight: 500; margin-bottom: 5px; display: block; }
+    button { background: #2c3e50; color: #fff; padding: 12px 28px; border: none; border-radius: 5px; font-size: 1em; cursor: pointer; font-weight: 700; }
+    button:hover { background: #34495e; }
+    .footer { text-align: center; color: #7f8c8d; margin: 40px 0 20px; font-size: 0.95em; }
+    @media (max-width: 700px) {
+      .principal { flex-direction: column; text-align: center; }
+      .principal img { margin-bottom: 12px; }
+    }
+  </style>
+  <script>
+    // Smooth scroll for nav links
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    });
+    // Simple confirmation for forms
+    function confirmSubmission(formId, message) {
+      const form = document.getElementById(formId);
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert(message);
+        form.reset();
+      });
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      confirmSubmission('applicationForm', 'Thank you! Your application has been submitted.');
+      confirmSubmission('contactForm', 'Thank you for contacting us.');
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <img src="school-logo-placeholder.png" alt="School Logo" class="logo">
+    <h1>School Name</h1>
+    <nav>
+      <a href="#about-principal">Principal</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#application">Application</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about-principal">
+    <h2>About the Principal</h2>
+    <div class="principal">
+      <img src="principal-photo-placeholder.jpg" alt="Principal Photo">
+      <div>
+        <h3>Dr. Jane Doe</h3>
+        <p>
+          Dr. Jane Doe brings over 20 years of educational leadership to our school. Her vision is to empower every student to achieve their full potential through innovative teaching and a supportive learning environment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>School Gallery</h2>
+    <div class="gallery">
+      <img src="school-photo1-placeholder.jpg" alt="School Photo 1">
+      <img src="school-photo2-placeholder.jpg" alt="School Photo 2">
+      <img src="school-photo3-placeholder.jpg" alt="School Photo 3">
+      <img src="school-photo4-placeholder.jpg" alt="School Photo 4">
+    </div>
+  </section>
+
+  <section id="application">
+    <h2>Education Student Application Form</h2>
+    <form id="applicationForm">
+      <label for="studentName">Full Name *</label>
+      <input type="text" id="studentName" name="studentName" required>
+
+      <label for="studentEmail">Email *</label>
+      <input type="email" id="studentEmail" name="studentEmail" required>
+
+      <label for="studentPhone">Phone Number *</label>
+      <input type="tel" id="studentPhone" name="studentPhone" required>
+
+      <label for="studentAddress">Address</label>
+      <input type="text" id="studentAddress" name="studentAddress">
+
+      <label for="program">Program of Interest *</label>
+      <select id="program" name="program" required>
+        <option value="">Select Program</option>
+        <option value="B.Ed">B.Ed</option>
+        <option value="M.Ed">M.Ed</option>
+        <option value="Diploma">Diploma in Education</option>
+      </select>
+
+      <label for="education">Previous Education</label>
+      <textarea id="education" name="education" rows="2"></textarea>
+
+      <label for="statement">Statement of Purpose</label>
+      <textarea id="statement" name="statement" rows="4"></textarea>
+
+      <label for="documents">Upload Documents (optional)</label>
+      <input type="file" id="documents" name="documents" accept=".pdf,.jpg,.png,.doc,.docx">
+
+      <button type="submit">Submit Application</button>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <label for="contactName">Your Name *</label>
+      <input type="text" id="contactName" name="contactName" required>
+
+      <label for="contactEmail">Your Email *</label>
+      <input type="email" id="contactEmail" name="contactEmail" required>
+
+      <label for="contactMessage">Message *</label>
+      <textarea id="contactMessage" name="contactMessage" rows="4" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <div class="footer">
+    &copy; 2025 School Name. All rights reserved.
+  </div>
+</body>
+</html>
